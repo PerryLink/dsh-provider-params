@@ -1,0 +1,18 @@
+{
+  "schema": "dsh-coverage-floor/1",
+  "runner": "node-test",
+  "measuredAt": "2026-11-30T14:08:39.932Z",
+  "measured": {
+    "statements": 94.52,
+    "branches": 82.99,
+    "functions": 95.24,
+    "lines": 94.52
+  },
+  "floor": {
+    "statements": 92.5,
+    "branches": 81,
+    "functions": 93.2,
+    "lines": 92.5
+  },
+  "note": "Baseline ratchet: raise only, never lower. Rule data/generated files excluded by the coverage include config."
+}

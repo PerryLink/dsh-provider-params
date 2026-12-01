@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-provider-params-hero-en-dark.webp">
-  <img src="docs/assets/dsh-provider-params-hero-en-light.webp" width="100%" alt="Banner do dsh-provider-params: à esquerda o título, duas frases de valor e a compatibilidade; à direita, um livro de veredictos de cinco linhas (mapped / adjusted / dropped / added / unknown) com o resultado real do quickstart openai → anthropic">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-light.webp" width="100%" alt="Banner do dsh-provider-params: à esquerda o título, duas frases de valor e a compatibilidade; à direita, um livro de veredictos de cinco linhas (mapped / adjusted / dropped / added / unknown) com o resultado real do quickstart openai → anthropic">
 </picture>
 
 # dsh-provider-params
@@ -40,8 +40,8 @@ O `dsh-provider-params` mantém uma tabela de parâmetros de 11 provedores × 13
 - **Não adequado para**: adivinhar dados de negócio ausentes ou chamar a API de um provedor — este pacote nunca inventa um valor e não tem caminho de rede; substituir um SDK de provedor, autenticação, streaming ou a construção completa da requisição — ele trabalha apenas sobre um fragmento de parâmetros e texto.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-provider-params-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-provider-params-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-provider-params: painel A, os três portões de params_map (reconhecida? o destino aceita? fora do intervalo documentado?) com saídas laterais para unknown / dropped / adjusted, as sobreviventes vão para mapped e a lacuna obrigatória do destino vira added sem valor; painel B, o laço limitado de json_repair: trim e extração de cerca, parse, até max_steps passadas de estratégias (escapeRepair / trailingComma / truncationClosure) antes de repetir o parse, depois fieldCompletion grava null e o subconjunto de schema é validado, terminando em ok ou num E_JSON_* de falha fechada">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-provider-params: painel A, os três portões de params_map (reconhecida? o destino aceita? fora do intervalo documentado?) com saídas laterais para unknown / dropped / adjusted, as sobreviventes vão para mapped e a lacuna obrigatória do destino vira added sem valor; painel B, o laço limitado de json_repair: trim e extração de cerca, parse, até max_steps passadas de estratégias (escapeRepair / trailingComma / truncationClosure) antes de repetir o parse, depois fieldCompletion grava null e o subconjunto de schema é validado, terminando em ok ou num E_JSON_* de falha fechada">
 </picture>
 
 ## Instalação em três passos
@@ -131,11 +131,11 @@ node samples/quickstart/run.mjs
 - [`params-request.json`](samples/quickstart/input/params-request.json) mapeia `temperature: 1.35` da OpenAI para `temperature: 1` da Anthropic (recorte documentado 0..1, registrado em `adjusted` como 1.35 → 1), renomeia `stop` para `stop_sequences` e descarta `frequency_penalty` porque a Anthropic não tem equivalente. Gabarito: [`params-mapped.json`](samples/quickstart/expected/params-mapped.json).
 - [`broken-tool-output.json`](samples/quickstart/input/broken-tool-output.json) contém uma quebra de linha crua dentro de `note` e uma vírgula final. A reparação registra uma ação `escape` e uma ação `strip` com `strategies: escapeRepair,trailingComma`. Gabarito: [`json-repaired.json`](samples/quickstart/expected/json-repaired.json).
 
-![Execução real dos testes do dsh-provider-params: 24 testes de mapeamento e reparação aprovados](docs/assets/quickstart.png)
+![Execução real dos testes do dsh-provider-params: 24 testes de mapeamento e reparação aprovados](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/quickstart.png)
 
 *A captura é renderizada a partir da saída real de `node --test test/params.test.mjs test/repair.test.mjs` (24/24 aprovados); o comando, a data e o hash estão registrados em `screenshots.json`. A suíte completa tem 5 arquivos e 36 casos.*
 
-![Execução real dos testes do dsh-provider-params: 24 testes de mapeamento e reparação aprovados](docs/assets/dsh-provider-params-demo.gif)
+![Execução real dos testes do dsh-provider-params: 24 testes de mapeamento e reparação aprovados](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-demo.gif)
 
 *A versão animada da mesma execução.*
 

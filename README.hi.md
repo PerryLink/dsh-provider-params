@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-provider-params-hero-en-dark.webp">
-  <img src="docs/assets/dsh-provider-params-hero-en-light.webp" width="100%" alt="dsh-provider-params बैनर: बाईं ओर शीर्षक, दो मूल्य-वाक्य और संगतता; दाईं ओर पाँच पंक्तियों का निर्णय-लेजर (mapped / adjusted / dropped / added / unknown), जो वास्तविक quickstart परिणाम openai → anthropic से भरा है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-light.webp" width="100%" alt="dsh-provider-params बैनर: बाईं ओर शीर्षक, दो मूल्य-वाक्य और संगतता; दाईं ओर पाँच पंक्तियों का निर्णय-लेजर (mapped / adjusted / dropped / added / unknown), जो वास्तविक quickstart परिणाम openai → anthropic से भरा है">
 </picture>
 
 # dsh-provider-params
@@ -40,8 +40,8 @@ dsh plugin --profile <profile> add dsh-provider-params
 - **इनके लिए उपयुक्त नहीं**: गुम व्यावसायिक डेटा का अनुमान लगाना या किसी विक्रेता का API कॉल करना — यह पैकेज कभी मान नहीं बनाता और इसमें नेटवर्क पथ नहीं है; किसी विक्रेता SDK, प्रमाणीकरण, streaming या पूरी request रचना को बदलना — यह केवल parameter अंश और text पर काम करता है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-provider-params-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-provider-params-flow-v5-light.svg" width="100%" alt="dsh-provider-params संरचना: पैनल A में params_map के तीन द्वार (पहचाना गया? लक्ष्य स्वीकारता है? दस्तावेज़ित सीमा से बाहर?) और उनके पार्श्व निकास unknown / dropped / adjusted, बचे फ़ील्ड mapped में, तथा लक्ष्य की अनिवार्य कमी बिना मान के added; पैनल B में json_repair का सीमित लूप: trim और फ़ेंस निष्कर्षण, parse, विफलता पर अधिकतम max_steps रणनीति चक्र (escapeRepair / trailingComma / truncationClosure) फिर parse पुनः, फिर fieldCompletion null भरता है और schema उपसमुच्चय जाँचा जाता है, अंत में ok या विफल-बंद E_JSON_*">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-flow-v5-light.svg" width="100%" alt="dsh-provider-params संरचना: पैनल A में params_map के तीन द्वार (पहचाना गया? लक्ष्य स्वीकारता है? दस्तावेज़ित सीमा से बाहर?) और उनके पार्श्व निकास unknown / dropped / adjusted, बचे फ़ील्ड mapped में, तथा लक्ष्य की अनिवार्य कमी बिना मान के added; पैनल B में json_repair का सीमित लूप: trim और फ़ेंस निष्कर्षण, parse, विफलता पर अधिकतम max_steps रणनीति चक्र (escapeRepair / trailingComma / truncationClosure) फिर parse पुनः, फिर fieldCompletion null भरता है और schema उपसमुच्चय जाँचा जाता है, अंत में ok या विफल-बंद E_JSON_*">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -131,11 +131,11 @@ node samples/quickstart/run.mjs
 - [`params-request.json`](samples/quickstart/input/params-request.json) OpenAI के `temperature: 1.35` को Anthropic के `temperature: 1` में मैप करता है (प्रलेखित 0..1 कटौती, `adjusted` में 1.35 → 1 दर्ज), `stop` का नाम `stop_sequences` करता है, और `frequency_penalty` छोड़ता है क्योंकि Anthropic में इसका समतुल्य नहीं है। गोल्डन: [`params-mapped.json`](samples/quickstart/expected/params-mapped.json)।
 - [`broken-tool-output.json`](samples/quickstart/input/broken-tool-output.json) के `note` में कच्चा newline और array के अंत में trailing comma है। रिपेयर `escape` action और `strip` action दर्ज करता है, `strategies: escapeRepair,trailingComma` के साथ। गोल्डन: [`json-repaired.json`](samples/quickstart/expected/json-repaired.json)।
 
-![dsh-provider-params का असली टेस्ट रन: 24 mapping और repair टेस्ट पास](docs/assets/quickstart.png)
+![dsh-provider-params का असली टेस्ट रन: 24 mapping और repair टेस्ट पास](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/quickstart.png)
 
 *स्क्रीनशॉट असली `node --test test/params.test.mjs test/repair.test.mjs` आउटपुट से बनाया गया है (24/24 पास); कमांड, तिथि और हैश `screenshots.json` में दर्ज हैं। पूरी सूट में 5 फ़ाइलें और 36 केस हैं।*
 
-![dsh-provider-params का असली टेस्ट रन: 24 mapping और repair टेस्ट पास](docs/assets/dsh-provider-params-demo.gif)
+![dsh-provider-params का असली टेस्ट रन: 24 mapping और repair टेस्ट पास](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 

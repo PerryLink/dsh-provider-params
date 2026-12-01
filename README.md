@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-provider-params-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-provider-params-hero-zh-light.webp" width="100%" alt="dsh-provider-params 横幅：左侧为插件名、两句价值句与兼容信息；右侧为五行判定台账（mapped / adjusted / dropped / added / unknown），数值取自真实 quickstart 结果 openai → anthropic">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-zh-light.webp" width="100%" alt="dsh-provider-params 横幅：左侧为插件名、两句价值句与兼容信息；右侧为五行判定台账（mapped / adjusted / dropped / added / unknown），数值取自真实 quickstart 结果 openai → anthropic">
 </picture>
 
 # dsh-provider-params
@@ -40,8 +40,8 @@ dsh plugin --profile <profile> add dsh-provider-params
 - **不适合**：让模型“猜”缺失的业务字段，或调用厂商 API——本包不联网、不调用模型，也不会编造值；替代厂商 SDK、鉴权、流式调用或完整的请求构造——它只处理参数片段和文本。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-provider-params-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-provider-params-flow-v5-light.svg" width="100%" alt="dsh-provider-params 结构图：左栏 params_map 的三道判定门（认得该键？目标厂商有等价？超出文档范围？），否/是经侧向出口进入 unknown / dropped / adjusted，存活字段进入 mapped，目标必填而输入缺失的进入 added 且不带值；右栏 json_repair 的有界回环：trim 与围栏提取、parse，失败时最多 max_steps 轮策略（escapeRepair / trailingComma / truncationClosure）后重试 parse，再由 fieldCompletion 写 null 占位并做 schema 子集校验，最终 ok 或失败关闭的 E_JSON_*">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-flow-v5-light.svg" width="100%" alt="dsh-provider-params 结构图：左栏 params_map 的三道判定门（认得该键？目标厂商有等价？超出文档范围？），否/是经侧向出口进入 unknown / dropped / adjusted，存活字段进入 mapped，目标必填而输入缺失的进入 added 且不带值；右栏 json_repair 的有界回环：trim 与围栏提取、parse，失败时最多 max_steps 轮策略（escapeRepair / trailingComma / truncationClosure）后重试 parse，再由 fieldCompletion 写 null 占位并做 schema 子集校验，最终 ok 或失败关闭的 E_JSON_*">
 </picture>
 
 ## 三步上手
@@ -129,11 +129,11 @@ node samples/quickstart/run.mjs
 - [`params-request.json`](samples/quickstart/input/params-request.json) 的 `temperature` 是 1.35，目标 Anthropic 的文档范围是 0..1，所以结果为 `temperature: 1`，并在 `adjusted` 里记录 1.35 → 1；`stop` 改名为 `stop_sequences`；`frequency_penalty` 在 Anthropic 无等价，进入 `dropped`。金标在 [`params-mapped.json`](samples/quickstart/expected/params-mapped.json)。
 - [`broken-tool-output.json`](samples/quickstart/input/broken-tool-output.json) 的 `note` 里有真实换行，数组末尾还有尾逗号；修复后 `ok: true`，`actions` 依次记录 `escape` 与 `strip`，`strategies` 为 `escapeRepair,trailingComma`。金标在 [`json-repaired.json`](samples/quickstart/expected/json-repaired.json)。
 
-![dsh-provider-params 真实测试输出：参数映射与 JSON 修复的 24 个测试通过](docs/assets/quickstart.png)
+![dsh-provider-params 真实测试输出：参数映射与 JSON 修复的 24 个测试通过](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/quickstart.png)
 
 *截图由真实 `node --test test/params.test.mjs test/repair.test.mjs` 输出渲染（24/24 通过）；命令、时间与输出哈希记录在 `screenshots.json`。完整套件为 5 个测试文件、36 个用例。*
 
-![dsh-provider-params 真实测试输出：参数映射与 JSON 修复的 24 个测试通过](docs/assets/dsh-provider-params-demo.gif)
+![dsh-provider-params 真实测试输出：参数映射与 JSON 修复的 24 个测试通过](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-demo.gif)
 
 *同一段真实运行的动图版本。*
 

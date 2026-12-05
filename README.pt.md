@@ -11,7 +11,7 @@
 
 Um kit de ferramentas somente leitura para o DeepSeek Harness: `params_map` / `params_compare` / `params_vendors` tratam de `temperature`, `top_p`, `max_tokens`, `stop`, `system` e campos relacionados, enquanto `json_repair` trata de vírgulas finais, quebras de linha cruas e truncamento. Sem rede, sem gravação de arquivos, sem chamadas a modelo.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.2.4-alpha.4` (2026-12-05).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

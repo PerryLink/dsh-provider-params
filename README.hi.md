@@ -11,7 +11,7 @@
 
 DeepSeek Harness के लिए रीड-ओनली टूलकिट: `params_map` / `params_compare` / `params_vendors` `temperature`, `top_p`, `max_tokens`, `stop`, `system` जैसे फ़ील्ड संभालते हैं, और `json_repair` trailing comma, कच्चे newline तथा truncation को ठीक करता है। कोई नेटवर्क नहीं, कोई फ़ाइल लेखन नहीं, कोई मॉडल कॉल नहीं।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.4-alpha.4` (2026-12-05).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

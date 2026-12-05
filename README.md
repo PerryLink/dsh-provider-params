@@ -11,7 +11,7 @@
 
 面向 DeepSeek Harness 的只读工具包：`params_map` / `params_compare` / `params_vendors` 处理 `temperature`、`top_p`、`max_tokens`、`stop`、`system` 等字段，`json_repair` 处理尾逗号、裸换行与截断；不联网、不写文件、不调用模型。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.4-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

@@ -11,7 +11,7 @@
 
 A read-only toolkit for DeepSeek Harness: `params_map` / `params_compare` / `params_vendors` handle `temperature`, `top_p`, `max_tokens`, `stop`, `system` and related fields, while `json_repair` handles trailing commas, raw newlines, and truncation. No network, no file writes, no model calls.
 
-Last verified on DeepSeek Harness `dsh-v0.2.4-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

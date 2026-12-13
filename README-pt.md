@@ -131,11 +131,11 @@ node samples/quickstart/run.mjs
 - [`params-request.json`](samples/quickstart/input/params-request.json) mapeia `temperature: 1.35` da OpenAI para `temperature: 1` da Anthropic (recorte documentado 0..1, registrado em `adjusted` como 1.35 → 1), renomeia `stop` para `stop_sequences` e descarta `frequency_penalty` porque a Anthropic não tem equivalente. Gabarito: [`params-mapped.json`](samples/quickstart/expected/params-mapped.json).
 - [`broken-tool-output.json`](samples/quickstart/input/broken-tool-output.json) contém uma quebra de linha crua dentro de `note` e uma vírgula final. A reparação registra uma ação `escape` e uma ação `strip` com `strategies: escapeRepair,trailingComma`. Gabarito: [`json-repaired.json`](samples/quickstart/expected/json-repaired.json).
 
-![Execução real dos testes do dsh-provider-params: 24 testes de mapeamento e reparação aprovados](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/quickstart.png)
+![mockup ilustrativo (saída real renderizada) dos testes do dsh-provider-params: 24 testes de mapeamento e reparação aprovados](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/quickstart.png)
 
 *A captura é renderizada a partir da saída real de `node --test test/params.test.mjs test/repair.test.mjs` (24/24 aprovados); o comando, a data e o hash estão registrados em `screenshots.json`. A suíte completa tem 5 arquivos e 36 casos.*
 
-![Execução real dos testes do dsh-provider-params: 24 testes de mapeamento e reparação aprovados](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-demo.gif)
+![mockup ilustrativo (saída real renderizada) dos testes do dsh-provider-params: 24 testes de mapeamento e reparação aprovados](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-demo.gif)
 
 *A versão animada da mesma execução.*
 

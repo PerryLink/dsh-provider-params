@@ -137,6 +137,8 @@ node samples/quickstart/run.mjs
 
 ![Salida real de las pruebas de dsh-provider-params: 24 pruebas de mapeo y reparación aprobadas](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-demo.gif)
 
+*Mockup ilustrativo: fotogramas renderizados a partir de la salida real del comando; no es una captura de pantalla.*
+
 *La versión animada de la misma ejecución.*
 
 ### Reglas de mapeo

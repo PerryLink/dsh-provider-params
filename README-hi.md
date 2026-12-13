@@ -137,7 +137,7 @@ node samples/quickstart/run.mjs
 
 ![dsh-provider-params का असली टेस्ट रन: 24 mapping और repair टेस्ट पास](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-demo.gif)
 
-*उसी असली रन का एनिमेटेड संस्करण।*
+*उसी इलस्ट्रेटिव मॉकअप का एनिमेटेड संस्करण।*
 
 ### मैपिंग नियम
 

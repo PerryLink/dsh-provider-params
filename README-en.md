@@ -137,6 +137,8 @@ node samples/quickstart/run.mjs
 
 ![Real dsh-provider-params test run: 24 mapping and repair tests passed](https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *The animated version of the same run.*
 
 ### Mapping rules
@@ -313,7 +315,7 @@ node scripts/gate.mjs
 
 `node scripts/gate.mjs` runs lint, `tsc --noEmit`, the build, the acceptance script, and every test. Acceptance rows are written to `ACCEPTANCE.csv` as public/synthetic, `counted=false`.
 
-Current version `0.2.7` (matches `package.json`); the test suite has 5 files and 36 cases. Layout:
+Current version `0.2.8` (matches `package.json`); the test suite has 5 files and 36 cases. Layout:
 
 | Path | Contents |
 |---|---|

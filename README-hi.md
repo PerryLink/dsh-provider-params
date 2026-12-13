@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-light.webp" width="100%" alt="dsh-provider-params बैनर: बाईं ओर शीर्षक, दो मूल्य-वाक्य और संगतता; दाईं ओर पाँच पंक्तियों का निर्णय-लेजर (mapped / adjusted / dropped / added / unknown), जो वास्तविक quickstart परिणाम openai → anthropic से भरा है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-tool-card-2026-12-13.png" width="100%" alt="dsh-provider-params का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में params_map कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और पैरामीटर-मैपिंग सारांश (params_map openai → anthropic: mapped=4, dropped=1, adjusted=1; उसी टर्न में टूटे JSON पर json_repair: ok=true, 2 क्रियाएँ, रणनीतियाँ escapeRepair/trailingComma)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>params_map</code> टूल-परिणाम का Web UI रेंडर — पैरामीटर-मैपिंग सारांश (params_map openai → anthropic: mapped=4, dropped=1, adjusted=1; उसी टर्न में टूटे JSON पर json_repair: ok=true, 2 क्रियाएँ, रणनीतियाँ escapeRepair/trailingComma)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-provider-params
 
@@ -313,7 +312,7 @@ node scripts/gate.mjs
 
 `node scripts/gate.mjs` lint, `tsc --noEmit`, build, acceptance स्क्रिप्ट और सभी टेस्ट चलाता है। Acceptance पंक्तियाँ `ACCEPTANCE.csv` में public/synthetic, `counted=false` के रूप में लिखी जाती हैं।
 
-वर्तमान संस्करण `0.2.1` (`package.json` के अनुसार); सूट में 5 फ़ाइलें और 36 केस हैं। संरचना:
+वर्तमान संस्करण `0.2.9` (`package.json` के अनुसार); सूट में 5 फ़ाइलें और 36 केस हैं। संरचना:
 
 | पथ | सामग्री |
 |---|---|
@@ -323,6 +322,8 @@ node scripts/gate.mjs
 | `samples/quickstart/` | सिंथेटिक इनपुट, गोल्डन आउटपुट और `run.mjs` |
 | `scripts/` | `acceptance.mjs`, `gate.mjs`, `lint.mjs`, `gen-readme-assets.py` |
 | `docs/assets/` | README चित्र (light/dark hero SVG, quickstart स्क्रीनशॉट) |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-provider-params-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README के चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनते हैं (Python + Pillow; light/dark SVG फ़्लो पाँचों भाषाओं में साझा) और दोबारा चलाए जा सकते हैं:
 

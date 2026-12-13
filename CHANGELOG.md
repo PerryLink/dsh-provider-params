@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-provider-params-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `params_map` / `json_repair` output on `samples/quickstart/input` (openai → anthropic: mapped=4, dropped=1, adjusted=1; broken JSON repaired with ok=true, 2 actions, strategies escapeRepair/trailingComma). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.9. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
+### Fixed
+
+- Release tooling: the hard-coded package-version assertion in `scripts/lint.mjs` is updated from 0.2.6 to 0.2.9. The 0.2.7 and 0.2.8 docs-only releases bumped `package.json` without syncing this assertion, so `pnpm run check` failed at HEAD with "version must be 0.2.0, found 0.2.8"; the gate is green again with this release. No runtime code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-zh-light.webp" width="100%" alt="dsh-provider-params 横幅：左侧为插件名、两句价值句与兼容信息；右侧为五行判定台账（mapped / adjusted / dropped / added / unknown），数值取自真实 quickstart 结果 openai → anthropic">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-tool-card-2026-12-13.png" width="100%" alt="dsh-provider-params 真实工具结果卡片：DeepSeek Harness Web UI 中 params_map 工具调用展开后的输入参数与工具真实返回的参数映射摘要（params_map openai → anthropic：mapped=4、dropped=1、adjusted=1；同一轮 json_repair 修复坏 JSON：ok=true、2 个动作、策略 escapeRepair/trailingComma）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>params_map</code> 工具结果的真实渲染——参数映射摘要（params_map openai → anthropic：mapped=4、dropped=1、adjusted=1；同一轮 json_repair 修复坏 JSON：ok=true、2 个动作、策略 escapeRepair/trailingComma）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-provider-params
 
@@ -311,7 +310,7 @@ node scripts/gate.mjs
 
 `node scripts/gate.mjs` 依次执行 lint、`tsc --noEmit`、构建、验收脚本和全部测试；验收行写入 `ACCEPTANCE.csv`（public/synthetic，全部 `counted=false`）。
 
-当前版本 `0.2.8`（与 `package.json` 一致）；测试为 5 个文件、36 个用例。目录布局：
+当前版本 `0.2.9`（与 `package.json` 一致）；测试为 5 个文件、36 个用例。目录布局：
 
 | 路径 | 内容 |
 |---|---|
@@ -321,6 +320,8 @@ node scripts/gate.mjs
 | `samples/quickstart/` | 合成输入、金标输出与 `run.mjs` |
 | `scripts/` | `acceptance.mjs`、`gate.mjs`、`lint.mjs`、`gen-readme-assets.py` |
 | `docs/assets/` | README 配图（hero SVG 深浅双版、quickstart 截图） |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-provider-params-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow；SVG 流程图深浅双版、五语共用），可重复执行：
 

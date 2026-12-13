@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-light.webp" width="100%" alt="Banner do dsh-provider-params: à esquerda o título, duas frases de valor e a compatibilidade; à direita, um livro de veredictos de cinco linhas (mapped / adjusted / dropped / added / unknown) com o resultado real do quickstart openai → anthropic">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-provider-params: a chamada params_map expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resumo do mapeamento de parâmetros (params_map openai → anthropic: mapped=4, dropped=1, adjusted=1; no mesmo turno corre json_repair sobre o JSON quebrado: ok=true, 2 ações, estratégias escapeRepair/trailingComma)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>params_map</code> — resumo do mapeamento de parâmetros (params_map openai → anthropic: mapped=4, dropped=1, adjusted=1; no mesmo turno corre json_repair sobre o JSON quebrado: ok=true, 2 ações, estratégias escapeRepair/trailingComma). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-provider-params
 
@@ -313,7 +312,7 @@ node scripts/gate.mjs
 
 O `node scripts/gate.mjs` executa lint, `tsc --noEmit`, a compilação, o script de aceitação e todos os testes. As linhas de aceitação são gravadas em `ACCEPTANCE.csv` como public/synthetic, `counted=false`.
 
-Versão atual `0.2.1` (igual ao `package.json`); a suíte tem 5 arquivos e 36 casos. Estrutura:
+Versão atual `0.2.9` (igual ao `package.json`); a suíte tem 5 arquivos e 36 casos. Estrutura:
 
 | Caminho | Conteúdo |
 |---|---|
@@ -323,6 +322,8 @@ Versão atual `0.2.1` (igual ao `package.json`); a suíte tem 5 arquivos e 36 ca
 | `samples/quickstart/` | Entradas sintéticas, saídas gabarito e `run.mjs` |
 | `scripts/` | `acceptance.mjs`, `gate.mjs`, `lint.mjs`, `gen-readme-assets.py` |
 | `docs/assets/` | Imagens do README (hero SVG claro/escuro, captura do quickstart) |
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-provider-params-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow; fluxo SVG claro/escuro compartilhado pelos cinco idiomas) e podem ser repetidas:
 

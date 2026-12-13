@@ -9,5 +9,35 @@
     "log_sha256": "bd5d46865c13c67ad3abe030829b4c05e061e77f02138a780a48a6edb5e22b72",
     "caption": "Illustrative mockup: rendered from command: node --test test/params.test.mjs test/repair.test.mjs — 24 tests passed, 0 failed (11-vendor mapping across 121 pairs, unknown/conflicting/out-of-range cases, the four JSON repair strategies, and idempotency). Run 2026-11-02; the image is rendered from the captured terminal output.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-provider-params-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-provider-params real tool-result card: the params_map call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real parameter-map summary (params_map openai → anthropic: mapped=4, dropped=1, adjusted=1; the same turn runs json_repair on the broken JSON: ok=true, 2 actions, strategies escapeRepair/trailingComma)",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the params_map tool result from a fixture session built with the plugin's real outputs — the OpenAI request fragment (temperature 1.35, top_p 0.9, max_tokens 512, stop, frequency_penalty) maps to Anthropic with mapped=4, dropped=1 and adjusted=1, and the same turn runs json_repair on the broken tool output (ok=true, 2 actions, escapeRepair + trailingComma). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:20:44.621Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-q/toolview-provider-params-20261213/session.v4.jsonl",
+    "session_id": "toolview-provider-params-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-q/scripts/capture-real-q.mjs <token-url-file> toolview-provider-params-20261213 params_map docs/assets/dsh-provider-params-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"params_map\"]",
+      "card_state_ok": "[data-tool=\"params_map\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"params_map\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 2 real tool calls (params_map → json_repair); the capture expands the single [data-tool=\"params_map\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"params_map\" and the real input arguments (from openai, to anthropic, temperature 1.35, top_p 0.9, max_tokens 512)",
+      "output section is the tool's real render() text: \"params_map openai -> anthropic: mapped=4 dropped=1 added=0 adjusted=1 unknown=0\"",
+      "the same fixture session contains the real output \"json_repair: ok=true actions=2 strategies=escapeRepair,trailingComma placeholders=0\"",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "adc04248365f50033bd45db5e60770dfd3b4614bd2ca42dd5e39403242a66a08",
+    "image_bytes": 103967
   }
 ]

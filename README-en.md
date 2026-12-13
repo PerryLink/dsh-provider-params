@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-hero-en-light.webp" width="100%" alt="dsh-provider-params banner: title, two value lines and compatibility on the left; on the right, a five-row verdict ledger (mapped / adjusted / dropped / added / unknown) filled with the real quickstart result openai → anthropic">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-tool-card-2026-12-13.png" width="100%" alt="dsh-provider-params real tool-result card: the params_map call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real parameter-map summary (params_map openai → anthropic: mapped=4, dropped=1, adjusted=1; the same turn runs json_repair on the broken JSON: ok=true, 2 actions, strategies escapeRepair/trailingComma)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>params_map</code> tool result — parameter-map summary (params_map openai → anthropic: mapped=4, dropped=1, adjusted=1; the same turn runs json_repair on the broken JSON: ok=true, 2 actions, strategies escapeRepair/trailingComma). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-provider-params
 
@@ -315,7 +314,7 @@ node scripts/gate.mjs
 
 `node scripts/gate.mjs` runs lint, `tsc --noEmit`, the build, the acceptance script, and every test. Acceptance rows are written to `ACCEPTANCE.csv` as public/synthetic, `counted=false`.
 
-Current version `0.2.8` (matches `package.json`); the test suite has 5 files and 36 cases. Layout:
+Current version `0.2.9` (matches `package.json`); the test suite has 5 files and 36 cases. Layout:
 
 | Path | Contents |
 |---|---|
@@ -325,6 +324,8 @@ Current version `0.2.8` (matches `package.json`); the test suite has 5 files and
 | `samples/quickstart/` | Synthetic inputs, golden outputs, and `run.mjs` |
 | `scripts/` | `acceptance.mjs`, `gate.mjs`, `lint.mjs`, `gen-readme-assets.py` |
 | `docs/assets/` | README images (light/dark hero SVG, quickstart screenshot) |
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-provider-params-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow; light/dark SVG flow shared by all five languages) and are safe to re-run:
 

@@ -284,7 +284,7 @@ node samples/quickstart/run.mjs
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`） |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0`（`package.json` 的 `engines.dsh`） |
 | Node | `>=24.9.0 <25`（`package.json` 的 `engines.node`） |
 | 平台 | 全部；纯内存计算 |
 | 数据 | 无网络、无模型调用、无上传 |

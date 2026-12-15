@@ -288,7 +288,7 @@ More troubleshooting steps are in [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (`engines.dsh` in `package.json`) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` (`engines.dsh` in `package.json`) |
 | Node | `>=24.9.0 <25` (`engines.node` in `package.json`) |
 | Platforms | All; in-memory computation only |
 | Data | No network, no model call, no upload |

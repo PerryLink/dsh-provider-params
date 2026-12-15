@@ -286,7 +286,7 @@ node samples/quickstart/run.mjs
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (`package.json` में `engines.dsh`) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` (`package.json` में `engines.dsh`) |
 | Node | `>=24.9.0 <25` (`package.json` में `engines.node`) |
 | प्लेटफ़ॉर्म | सभी; केवल मेमोरी में गणना |
 | डेटा | कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं |

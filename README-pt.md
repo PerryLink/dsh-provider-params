@@ -286,7 +286,7 @@ Mais passos de diagnóstico em [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 | Superfície | Estado |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (`engines.dsh` no `package.json`) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` (`engines.dsh` no `package.json`) |
 | Node | `>=24.9.0 <25` (`engines.node` no `package.json`) |
 | Plataformas | Todas; apenas cálculo em memória |
 | Dados | Sem rede, sem chamada a modelo, sem upload |

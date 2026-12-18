@@ -10,7 +10,7 @@
 
 DeepSeek Harness के लिए रीड-ओनली टूलकिट: `params_map` / `params_compare` / `params_vendors` `temperature`, `top_p`, `max_tokens`, `stop`, `system` जैसे फ़ील्ड संभालते हैं, और `json_repair` trailing comma, कच्चे newline तथा truncation को ठीक करता है। कोई नेटवर्क नहीं, कोई फ़ाइल लेखन नहीं, कोई मॉडल कॉल नहीं।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -312,7 +312,7 @@ node scripts/gate.mjs
 
 `node scripts/gate.mjs` lint, `tsc --noEmit`, build, acceptance स्क्रिप्ट और सभी टेस्ट चलाता है। Acceptance पंक्तियाँ `ACCEPTANCE.csv` में public/synthetic, `counted=false` के रूप में लिखी जाती हैं।
 
-वर्तमान संस्करण `0.2.10` (`package.json` के अनुसार); सूट में 5 फ़ाइलें और 36 केस हैं। संरचना:
+वर्तमान संस्करण `0.2.11` (`package.json` के अनुसार); सूट में 5 फ़ाइलें और 36 केस हैं। संरचना:
 
 | पथ | सामग्री |
 |---|---|

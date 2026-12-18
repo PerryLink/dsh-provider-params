@@ -10,7 +10,7 @@
 
 Un conjunto de herramientas de solo lectura para DeepSeek Harness: `params_map` / `params_compare` / `params_vendors` manejan `temperature`, `top_p`, `max_tokens`, `stop`, `system` y campos relacionados, mientras que `json_repair` trata comas finales, saltos de línea sin escapar y truncamientos. Sin red, sin escritura de archivos y sin llamadas a un modelo.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -314,7 +314,7 @@ node scripts/gate.mjs
 
 `node scripts/gate.mjs` ejecuta lint, `tsc --noEmit`, la compilación, el script de aceptación y todas las pruebas. Las filas de aceptación se escriben en `ACCEPTANCE.csv` como public/synthetic, `counted=false`.
 
-Versión actual `0.2.10` (coincide con `package.json`); la suite tiene 5 archivos y 36 casos. Estructura:
+Versión actual `0.2.11` (coincide con `package.json`); la suite tiene 5 archivos y 36 casos. Estructura:
 
 | Ruta | Contenido |
 |---|---|

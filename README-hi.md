@@ -312,7 +312,7 @@ node scripts/gate.mjs
 
 `node scripts/gate.mjs` lint, `tsc --noEmit`, build, acceptance स्क्रिप्ट और सभी टेस्ट चलाता है। Acceptance पंक्तियाँ `ACCEPTANCE.csv` में public/synthetic, `counted=false` के रूप में लिखी जाती हैं।
 
-वर्तमान संस्करण `0.2.11` (`package.json` के अनुसार); सूट में 5 फ़ाइलें और 36 केस हैं। संरचना:
+वर्तमान संस्करण `0.2.12` (`package.json` के अनुसार); सूट में 5 फ़ाइलें और 36 केस हैं। संरचना:
 
 | पथ | सामग्री |
 |---|---|

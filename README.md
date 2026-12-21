@@ -1,3 +1,5 @@
+> **状态：合并收口（Merge）** — 供应商参数修复逻辑已规划并入 dsh-param-repair，独立仓库停止新功能迭代。
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-provider-params/main/docs/assets/dsh-provider-params-tool-card-2026-12-13.png" width="100%" alt="dsh-provider-params 真实工具结果卡片：DeepSeek Harness Web UI 中 params_map 工具调用展开后的输入参数与工具真实返回的参数映射摘要（params_map openai → anthropic：mapped=4、dropped=1、adjusted=1；同一轮 json_repair 修复坏 JSON：ok=true、2 个动作、策略 escapeRepair/trailingComma）">

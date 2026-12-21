@@ -314,7 +314,7 @@ node scripts/gate.mjs
 
 `node scripts/gate.mjs` ejecuta lint, `tsc --noEmit`, la compilación, el script de aceptación y todas las pruebas. Las filas de aceptación se escriben en `ACCEPTANCE.csv` como public/synthetic, `counted=false`.
 
-Versión actual `0.2.12` (coincide con `package.json`); la suite tiene 5 archivos y 36 casos. Estructura:
+Versión actual `0.2.13` (coincide con `package.json`); la suite tiene 5 archivos y 36 casos. Estructura:
 
 | Ruta | Contenido |
 |---|---|

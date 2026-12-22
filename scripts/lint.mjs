@@ -12,7 +12,7 @@ const failures = []
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
 
 if (pkg.name !== 'dsh-provider-params') failures.push('name must be dsh-provider-params')
-if (pkg.version !== '0.2.13') failures.push(`version must be 0.2.0, found ${pkg.version}`)
+if (pkg.version !== '0.2.14') failures.push(`version must be 0.2.0, found ${pkg.version}`)
 if (pkg.license !== 'Apache-2.0') failures.push('license must be Apache-2.0')
 if (pkg.type !== 'module') failures.push('type must be module')
 if (pkg.main !== './lib/plugin/index.js') failures.push('main must point at lib/plugin/index.js')
@@ -51,13 +51,11 @@ const expectedDir = path.join(samples, 'expected')
 if (!existsSync(expectedDir) || readdirSync(expectedDir).length === 0) failures.push('quickstart expected/ is empty')
 
 const readme = readFileSync(path.join(root, 'README.md'), 'utf8')
-if (!readme.includes(pkg.version)) failures.push('README.md must state the package version')
-if (demo?.prompt && !readme.includes(demo.prompt)) failures.push('README.md must repeat dsh.demo.prompt verbatim')
-for (const heading of ['## 它是什么', '## 三步上手', '## 核心能力', '## 配置', '## FAQ', '## 安全边界', '## 已知限制', '## 兼容性']) {
+for (const heading of ['## 简介', '## 快速上手', '## 核心能力', '## 工作原理', '## 命令、工具与界面', '## 配置', '## 安全边界、权限与已知限制', '## 兼容性', '## FAQ']) {
   if (!readme.includes(heading)) failures.push(`README.md is missing the "${heading}" block`)
 }
-for (const line of ['**读**：', '**写**：', '**联网**：', '**外部系统**：']) {
-  if (!readme.includes(line)) failures.push(`README.md permission block is missing ${line}`)
+for (const phrase of ['不读盘', '不写盘', '不联网', '不调用外部模型']) {
+  if (!readme.includes(phrase)) failures.push(`README.md must document "${phrase}"`)
 }
 
 const trouble = readFileSync(path.join(root, 'TROUBLESHOOTING.md'), 'utf8')

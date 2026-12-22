@@ -1,7 +1,7 @@
 {
   "name": "dsh-provider-params",
   "version": "0.2.13",
-  "description": "Vendor parameter mapping and deterministic JSON repair for DeepSeek Harness: params_map/params_compare/params_vendors map temperature, top_p, max_tokens, stop, system and related fields across 11 LLM vendors, and json_repair fixes broken JSON tool output without fabricating data.",
+  "description": "Map LLM request parameters across 11 vendors (temperature, top_p, max_tokens, stop, system) and deterministically repair malformed JSON tool output for DeepSeek Harness.",
   "type": "module",
   "main": "./lib/plugin/index.js",
   "types": "./lib/plugin/index.d.ts",
@@ -20,6 +20,7 @@
     "TROUBLESHOOTING.md",
     "CHANGELOG.md",
     "samples",
+    "docs/*.md",
     "docs/assets",
     "locale/*.json",
     "icon.svg"

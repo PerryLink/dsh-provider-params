@@ -11,7 +11,7 @@
 ![dsh-provider-params real tool card rendered in the DeepSeek Harness Web UI](docs/assets/dsh-provider-params-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Local read-only (R0)
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Local read-only (R0)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -83,7 +83,7 @@ Nenhuma chave de configuração Schemastery é necessária; `cordis.patch.yml` i
 
 ## Compatibilidade
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Dependências de execução**: Zero
 

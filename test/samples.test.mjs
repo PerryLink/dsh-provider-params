@@ -7,7 +7,7 @@ import { mapParams } from '../lib/core/mapping.js'
 import { repairJson } from '../lib/core/repair.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const read = (path) => readFileSync(`${root}/${path}`, 'utf8')
+const read = (path) => readFileSync(`${root}/${path}`, 'utf8').replace(/\r\n/g, '\n')
 
 test('quickstart params sample matches its checked-in golden', () => {
   const request = JSON.parse(read('samples/quickstart/input/params-request.json'))

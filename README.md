@@ -35,7 +35,10 @@ dsh plugin --profile <profile> add dsh-provider-params
 验证注册并运行随包样例（OpenAI → Anthropic 参数迁移 + 坏 JSON 修复）：
 
 ```bash
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-provider-params
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-provider-params
 node samples/quickstart/run.mjs
 ```
 

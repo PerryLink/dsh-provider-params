@@ -35,9 +35,14 @@ dsh plugin --profile <profile> add dsh-provider-params
 Verify registration and run the bundled sample (OpenAI → Anthropic mapping + broken JSON repair):
 
 ```bash
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-provider-params
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-provider-params
 node samples/quickstart/run.mjs
 ```
+
+**First-run chat prompt:** *"Use the bundled sample to map these OpenAI `temperature`/`top_p`/`max_tokens`/`stop` params to Anthropic format with `params_map`, then fix the broken JSON with `json_repair`."*
 
 ## Core Capabilities
 

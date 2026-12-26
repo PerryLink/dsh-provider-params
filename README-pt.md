@@ -36,6 +36,8 @@ Verifique o registro e execute a amostra incluída (mapeamento OpenAI → Anthro
 
 ```bash
 dsh --profile <profile> --dump-config | grep dsh-provider-params
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-provider-params
 node samples/quickstart/run.mjs
 ```
 

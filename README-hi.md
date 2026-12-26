@@ -36,6 +36,8 @@ dsh plugin --profile <profile> add dsh-provider-params
 
 ```bash
 dsh --profile <profile> --dump-config | grep dsh-provider-params
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-provider-params
 node samples/quickstart/run.mjs
 ```
 

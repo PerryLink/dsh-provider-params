@@ -1,6 +1,6 @@
 {
   "name": "dsh-provider-params",
-  "version": "0.2.15",
+  "version": "0.2.16",
   "description": "Map LLM request parameters across 11 vendors (temperature, top_p, max_tokens, stop, system) and deterministically repair malformed JSON tool output for DeepSeek Harness.",
   "type": "module",
   "main": "./lib/plugin/index.js",

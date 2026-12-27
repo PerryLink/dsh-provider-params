@@ -11,7 +11,7 @@
 ![dsh-provider-params 在 DeepSeek Harness Web UI 中的真实工具结果卡片](docs/assets/dsh-provider-params-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 纯本地只读（R0）
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 纯本地只读（R0）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -103,7 +103,7 @@ node samples/quickstart/run.mjs
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25`
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
 - **运行时依赖**：零第三方依赖
 
 ## 扩展与进阶

@@ -17,6 +17,8 @@ export const inject = ['tools']
 
 /** Register every tool once. */
 export async function apply(ctx: Context): Promise<void> {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const registerTools = () => {
     const disposers = createTools().map((tool) => ctx.tools.register(tool))
     return () => {

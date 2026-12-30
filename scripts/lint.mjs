@@ -18,7 +18,7 @@ if (pkg.type !== 'module') failures.push('type must be module')
 if (pkg.main !== './lib/plugin/index.js') failures.push('main must point at lib/plugin/index.js')
 if (pkg.dsh?.bundle?.patch !== './cordis.patch.yml') failures.push('dsh.bundle.patch must be cordis.patch.yml')
 if (pkg.engines?.dsh !== '>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0') failures.push('engines.dsh must match the family range')
-if (typeof pkg.engines?.node !== 'string' || !pkg.engines.node.includes('24.9')) failures.push('engines.node must require 24.9+')
+if (typeof pkg.engines?.node !== 'string' || !pkg.engines.node.includes('24.22.3')) failures.push('engines.node must require 24.22.3+')
 if (pkg.peerDependencies?.['@deepseek-ai/dsh-tools'] === undefined) failures.push('peerDependencies must declare @deepseek-ai/dsh-tools')
 if (pkg.peerDependenciesMeta?.['@deepseek-ai/dsh-tools']?.optional !== true) failures.push('@deepseek-ai/dsh-tools must be an optional peer')
 

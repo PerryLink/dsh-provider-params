@@ -72,7 +72,7 @@ export function createTools() {
   const map = defineTool({
     name: 'params_map',
     description:
-      'Map an LLM request fragment from one vendor to another (11 vendors, 13 canonical fields). Returns the target wire shape plus dropped/added/adjusted/unknown parameters. Read-only, deterministic, no network.',
+      'Map an LLM request fragment from one vendor to another (11 vendors, 13 canonical fields). Returns the target wire shape plus dropped/added/adjusted/unknown parameters. Read-only, deterministic…',
     parameters: {
       from: { type: 'string', required: true },
       to: { type: 'string', required: true },
@@ -98,6 +98,7 @@ export function createTools() {
           `params_map ${value.from} -> ${value.to}: mapped=${Object.keys(value.mapped as Record<string, unknown>).length} dropped=${value.dropped.length} added=${value.added.length} adjusted=${value.adjusted.length} unknown=${value.unknown.length}`,
         ),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return mapParams(args.from, args.to, args.params, { strict: args.strict })
     },
@@ -152,6 +153,7 @@ export function createTools() {
           `params_compare ${value.from} -> ${value.to}: same=${value.summary.same} renamed=${value.summary.renamed} removed=${value.summary.removed} added=${value.summary.added} absent=${value.summary.absent}`,
         ),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return compareVendors(args.from, args.to)
     },
@@ -208,6 +210,7 @@ export function createTools() {
       },
       render: (_args, value) => text(`params_vendors: ${value.count}/${vendorIds().length} vendors, ${paramList().length} fields each`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return listVendors({ vendor: args.vendor, include_unsupported: args.include_unsupported })
     },
@@ -216,7 +219,7 @@ export function createTools() {
   const repair = defineTool({
     name: 'json_repair',
     description:
-      'Deterministically repair broken JSON text: escape raw control characters, remove trailing commas, close truncated strings/containers, and complete declared required fields with null placeholders. Never fabricates data; returns every action. Read-only.',
+      'Deterministically repair broken JSON text: escape raw control characters, remove trailing commas, close truncated strings/containers, and complete declared required fields with null…',
     parameters: {
       text: { type: 'string', required: true },
       schema: { type: 'json' },
@@ -282,6 +285,7 @@ export function createTools() {
           `json_repair: ok=${value.ok} actions=${value.actions.length} strategies=${value.strategies.join(',') || 'none'} placeholders=${value.placeholders.length}`,
         ),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const strategies = args.strategies === undefined
         ? undefined

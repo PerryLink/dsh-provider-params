@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README-en.md) | [简体中文](README.md) | हिन्दी
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 **DeepSeek Harness के लिए क्रॉस-वेंडर LLM पैरामीटर मैपिंग और नियतात्मक JSON रिपेयर — 11 वेंडरों में 13 कैनोनिकल फ़ील्ड मैप करता है और पूर्ण संपादन ऑडिटेबिलिटी के साथ टूटे हुए JSON टूल आउटपुट की मरम्मत करता है।**
 

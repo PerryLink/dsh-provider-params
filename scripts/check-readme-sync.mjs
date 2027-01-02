@@ -1,30 +1,41 @@
 #!/usr/bin/env node
-// Multi-language README sync gate: dynamically discovers all README language
-// files in the repository (including the source README.md) and verifies
-// section-count parity, DSH install command parity (when present in source),
-// configuration key parity, and language switcher presence.
-// Read-only; zero third-party dependencies.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+// 11-language README sync gate: verifies all 11 standard hyphenated READMEs exist,
+// share the same `## ` section count, DSH install command(s), configuration keys,
+// and canonical 11-language switcher links. Read-only; zero third-party deps.
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const README_RE = /^README(?:[-.](?:[a-z]{2}(?:-[a-zA-Z]{2})?))?\.md$/u
-const CONFIG_HEADING_RE = /^##\s+(?:Configuration|Config|Configuración|Configuração|配置|配置项|配置说明|कॉन्फ़िगरेशन|कॉन्फ़िगर)(?:\s|$)/iu
+const REQUIRED_FILES = [
+  'README.md',
+  'README-zh-TW.md',
+  'README-en.md',
+  'README-ja.md',
+  'README-ko.md',
+  'README-hi.md',
+  'README-es.md',
+  'README-pt.md',
+  'README-fr.md',
+  'README-de.md',
+  'README-ru.md',
+]
+
+const CONFIG_HEADING_RE = /^##\s+(?:Configuration|Config|Configuración|Configuração|配置|配置项|配置说明|設定|설정|कॉन्फ़िगरेशन|कॉन्फ़िगर|Konfiguration|Конфигурация|Настройка)(?:\s|$)/iu
 const SEPARATOR_ROW_RE = /^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u
 const INSTALL_RE = /\b(?:dsh|dsh1024)\s+plugin\s+(?:--profile\s+\S+\s+add|install)\s+[^\r\n`"|)]+/gu
 
 const HEADER_CELLS = new Set([
   'key', 'flag', 'option', 'name', 'setting', 'field', 'parameter', 'param', 'env', 'variable', 'property',
-  '键', '配置键', '配置项', '参数', '选项', '字段', '属性', '名称', '变量',
+  '键', '鍵', '配置键', '配置鍵', '配置项', '配置項', '参数', '參數', '选项', '選項', '字段', '欄位', '属性', '名称', '变量',
+  'キー', '設定', '項目', '키', '설정', '옵션',
   'clave', 'opción', 'opcion', 'nombre', 'parámetro', 'parametro', 'campo', 'configuración', 'configuracion', 'ajuste',
   'chave', 'opção', 'opcao', 'nome', 'parâmetro', 'parametro', 'configuração', 'configuracao',
+  'clé', 'cle', 'paramètre', 'parametre', 'champ',
+  'schlüssel', 'schluessel', 'feld', 'einstellung',
+  'ключ', 'параметр', 'поле', 'настройка',
   'कुंजी', 'विकल्प', 'नाम', 'पैरामीटर', 'फ़ील्ड', 'सेटिंग',
 ])
-
-const discoverReadmes = (dir) => readdirSync(dir)
-  .filter((name) => README_RE.test(name))
-  .sort((a, b) => (a === 'README.md' ? -1 : b === 'README.md' ? 1 : a.localeCompare(b)))
 
 const sectionCount = (text) => (text.match(/^## /gmu) ?? []).length
 
@@ -85,22 +96,13 @@ const extractProseConfigKeys = (sectionLines) => {
 }
 
 const extractSwitcherTargets = (text) => {
-  const matches = [...text.matchAll(/\((README(?:[-.][a-zA-Z-]+)?\.md)\)/gu)]
+  const matches = [...text.matchAll(/\((README(?:-[a-zA-Z-]+)?\.md)\)/gu)]
   return [...new Set(matches.map((m) => m[1]))]
 }
 
-const files = discoverReadmes(root)
 const failures = []
-
-if (!files.includes('README.md')) {
-  failures.push('README.md is missing')
-}
-if (files.length < 2) {
-  failures.push(`expected at least 2 README language files, found ${files.length}`)
-}
-
 const contents = new Map()
-for (const file of files) {
+for (const file of REQUIRED_FILES) {
   const filePath = path.join(root, file)
   if (!existsSync(filePath)) {
     failures.push(`${file} is missing`)
@@ -127,9 +129,8 @@ const sourceConfigLines = extractConfigSection(sourceText)
 const sourceTable = sourceConfigLines ? extractTableKeys(sourceConfigLines) : { hasTable: false, keys: [] }
 const sourceProseKeys = !sourceTable.hasTable && sourceConfigLines ? extractProseConfigKeys(sourceConfigLines) : []
 const expectedKeys = sourceTable.hasTable ? sourceTable.keys : sourceProseKeys
-const sourceSwitcher = extractSwitcherTargets(sourceText)
 
-for (const file of files) {
+for (const file of REQUIRED_FILES) {
   const text = contents.get(file)
   if (!text) continue
 
@@ -163,10 +164,10 @@ for (const file of files) {
     }
   }
 
-  if (sourceSwitcher.length > 0) {
-    const targetLinks = extractSwitcherTargets(text)
-    if (targetLinks.length === 0) {
-      failures.push(`${file}: missing language switcher links`)
+  const targetLinks = new Set(extractSwitcherTargets(text))
+  for (const requiredTarget of REQUIRED_FILES) {
+    if (!targetLinks.has(requiredTarget)) {
+      failures.push(`${file}: switcher missing link to ${requiredTarget}`)
     }
   }
 }
@@ -178,4 +179,4 @@ if (failures.length > 0) {
 }
 
 const installSummary = expectedInstalls.length > 0 ? `${expectedInstalls.length} install command(s)` : 'install command N/A'
-console.log(`readme-sync: all ${files.length} READMEs (${files.join(', ')}) share ${expectedSections} sections, ${installSummary}, and ${expectedKeys.length} config key(s)`)
+console.log(`readme-sync: all ${REQUIRED_FILES.length} READMEs (${REQUIRED_FILES.join(', ')}) share ${expectedSections} sections, ${installSummary}, and ${expectedKeys.length} config key(s)`)

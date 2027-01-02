@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README-en.md) | [简体中文](README.md) | Português
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 **Mapeamento de parâmetros LLM entre fornecedores e reparo determinístico de JSON para DeepSeek Harness — mapeia 13 campos canônicos entre 11 fornecedores e repara saídas JSON quebradas de ferramentas com auditabilidade completa de edições.**
 
